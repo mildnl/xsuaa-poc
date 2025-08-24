@@ -1,0 +1,53 @@
+ID: xsuaa-poc
+_version: 3.1.0
+description: XSUAA POC with CAP + Approuter
+parameters:
+  enable-parallel-deployments: true
+
+modules:
+  - name: xsuaa-poc-srv
+    type: nodejs
+    path: .
+    parameters:
+      memory: 256M
+    build-parameters:
+      builder: npm
+      ignore:
+        - approuter/
+        - gen/
+    provides:
+      - name: srv-api
+        properties:
+          url: ${default-url}
+    requires:
+      - name: xsuaa-poc-uaa
+
+  - name: xsuaa-poc-approuter
+    type: approuter.nodejs
+    path: approuter
+    parameters:
+      memory: 128M
+    requires:
+      - name: xsuaa-poc-uaa
+      - name: xsuaa-poc-destination
+      - name: xsuaa-poc-dest-srv
+
+resources:
+  - name: xsuaa-poc-uaa
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: xsuaa
+      service-plan: application
+      path: ./xs-security.json
+
+  - name: xsuaa-poc-destination
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: destination
+      service-plan: lite
+
+  # Destination-Eintrag zur SRV-URL (beim ersten Deploy noch unbekannt) → als existing-service binden
+  - name: xsuaa-poc-dest-srv
+    type: org.cloudfoundry.existing-service
+    parameters:
+      service-name: xsuaa-poc-srv-destination

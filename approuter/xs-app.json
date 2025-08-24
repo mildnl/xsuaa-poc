@@ -1,0 +1,16 @@
+{
+    "welcomeFile": "/index.html",
+    "routes": [
+      {
+        "source": "^/catalog/(.*)$",
+        "destination": "srv-api",
+        "authenticationType": "xsuaa"
+      },
+      {
+        "source": "^(.*)$",
+        "localDir": "../app",
+        "authenticationType": "xsuaa"
+      }
+    ]
+  }
+  

@@ -1,0 +1,13 @@
+{
+    "xsappname": "xsuaa-poc-${spaceguid}",
+    "tenant-mode": "dedicated",
+    "scopes": [
+      { "name": "$XSAPPNAME.User",  "description": "Read access" },
+      { "name": "$XSAPPNAME.Admin", "description": "Write/Admin access" }
+    ],
+    "role-templates": [
+      { "name": "User",  "description": "Read-only user", "scope-references": ["$XSAPPNAME.User"] },
+      { "name": "Admin", "description": "Admin user",     "scope-references": ["$XSAPPNAME.Admin","$XSAPPNAME.User"] }
+    ]
+  }
+  

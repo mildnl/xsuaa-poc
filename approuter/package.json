@@ -1,0 +1,12 @@
+{
+  "name": "xsuaa-poc-approuter",
+  "version": "1.0.0",
+  "scripts": { "start": "node node_modules/@sap/approuter/approuter.js" },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "@sap/approuter": "^20.7.0"
+  }
+}

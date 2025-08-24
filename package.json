@@ -1,0 +1,50 @@
+{
+  "name": "xsuaa-poc",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "start": "cds run",
+    "watch": "cds watch",
+    "build": "cds build",
+    "deploy:cf": "mbt build -t gen && cf deploy gen/mta_archives/xsuaa-poc_1.0.0.mtar"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "@sap/cds": "^9.2.1",
+    "@sap/xssec": "^4.9.1",
+    "express": "^4.21.2"
+  },
+  "cds": {
+    "requires": {
+      "auth": {
+        "auth": { "kind": "xsuaa" },
+        "users": {
+          "admin": {
+            "roles": [
+              "Admin",
+              "User"
+            ]
+          },
+          "user": {
+            "roles": [
+              "User"
+            ]
+          }
+        }
+      },
+      "db": {
+        "kind": "sqlite",
+        "credentials": {
+          "database": "sqlite.db"
+        }
+      }
+    }
+  },
+  "devDependencies": {
+    "@cap-js/sqlite": "^2.0.2",
+    "mbt": "^1.2.34"
+  }
+}
